@@ -140,7 +140,7 @@ add_test(NAME GrayCodeCompiles
 	      COMMAND aec GrayCode/gray.aec
 	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 add_test(NAME GrayCodeAssembles
-              COMMAND npx -q -p wabt wat2wasm --output GrayCode/GrayCode.wasm GrayCode/GrayCode.wat
+              COMMAND npx -q -p wabt wat2wasm --output GrayCode/gray.wasm GrayCode/gray.wat
               WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 add_test(NAME GrayCodeRuns
 	      COMMAND node automatedTest.js
