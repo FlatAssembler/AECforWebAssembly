@@ -143,5 +143,5 @@ add_test(NAME GrayCodeAssembles
               COMMAND npx -q -p wabt wat2wasm --output GrayCode/gray.wasm GrayCode/gray.wat
               WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 add_test(NAME GrayCodeRuns
-	      COMMAND node automatedTest.js
+	      COMMAND node automaticTest.js
 	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/GrayCode)
