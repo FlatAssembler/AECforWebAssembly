@@ -1,0 +1,7 @@
+#target WASI
+
+Function test1() Which Returns Integer32 Does
+	Character first := 'A';
+	Integer32 second := 65;
+	Return first == second and not(first === second) and first !== second;
+EndFunction

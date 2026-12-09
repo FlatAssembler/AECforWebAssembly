@@ -271,9 +271,11 @@ std::vector<TreeNode> TreeNode::tokenize(const std::string input) {
          tokenizedExpression[i - 1].text == "/" or
          tokenizedExpression[i - 1].text == "<" or
          tokenizedExpression[i - 1].text == ">" or
-         tokenizedExpression[i - 1].text == "!")) {
+         tokenizedExpression[i - 1].text == "!" or
+         tokenizedExpression[i - 1].text == "!=")) {
       tokenizedExpression[i - 1].text += "=";
       tokenizedExpression.erase(tokenizedExpression.begin() + i);
+      i--; // Necessary to properly tokenize the "!==" operator.
     }
   for (unsigned int i = 1; i < tokenizedExpression.size(); i++)
     if (tokenizedExpression.at(i).text == ">" and
@@ -281,10 +283,20 @@ std::vector<TreeNode> TreeNode::tokenize(const std::string input) {
       tokenizedExpression[i - 1].text = tokenizedExpression[i - 1].text + ">";
       tokenizedExpression.erase(tokenizedExpression.begin() + i);
     }
-  for (unsigned int i = 1; i < tokenizedExpression.size(); i++)
+  for (unsigned int i = 2; int(i) < int(tokenizedExpression.size()) - 1; i++)
     if (tokenizedExpression.at(i).text == "=" and
-        tokenizedExpression.at(i - 1).text == "=")
+        tokenizedExpression.at(i - 1).text == "=" and
+        tokenizedExpression.at(i - 2).text != "=" and
+        tokenizedExpression.at(i + 1).text != "=")
       tokenizedExpression.erase(tokenizedExpression.begin() + i);
+  for (unsigned int i = 2; i < tokenizedExpression.size(); i++)
+    if (tokenizedExpression.at(i).text == "=" and
+        tokenizedExpression.at(i - 1).text == "=" and
+        tokenizedExpression.at(i - 2).text == "=") {
+      tokenizedExpression[i - 2].text = "===";
+      tokenizedExpression.erase(tokenizedExpression.begin() + (i - 1),
+                                tokenizedExpression.begin() + i + 1);
+    }
   for (unsigned int i = 1; i < tokenizedExpression.size(); i++)
     if (tokenizedExpression[i].text[0] == '"' and
         tokenizedExpression[i - 1].text[0] ==

@@ -50,6 +50,10 @@ void tokenizerTests() {
         "['array_name[','index',']']"},
        {"function_name (argument) /*Again, whitespace.*/",
         "['function_name(','argument',')']"},
+       {"a === b", "['a','===','b']"},
+       {"first == second and not(first === second) and first !== second",
+        "['first','=','second','and','not(','first','===','second',')','and','"
+        "first','!==','second']"},
        {
            R"(
 array_name

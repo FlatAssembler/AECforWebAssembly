@@ -145,7 +145,7 @@ std::string TreeNode::getType(const CompilationContext &context) const {
   }
   if (text == "and" or text == "or" or text == "<" or text == ">" or
       text == "=" or text == "<=" or text == ">=" or text == "not(" or
-      text == "invertBits(" or text == "!=") {
+      text == "invertBits(" or text == "!=" or text == "===" or text == "!==") {
     if (children.empty()) {
       std::cerr << "Line " << lineNumber << ", Column " << columnNumber
                 << ", Compiler error: The operator \"" << text

@@ -109,6 +109,17 @@ add_test(NAME alignedAccessTestAssembles
 add_test(NAME alignedAccessTestRuns
 	      COMMAND node alignedAccessTest.js
 	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+      add_test(NAME tripleEqualTestCompiles
+	      COMMAND aec tripleEqualTest.aec
+	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+      add_test(NAME tripleEqualTestAssembles
+	      COMMAND npx -q -p wabt wat2wasm tripleEqualTest.wat
+	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+      add_test(NAME tripleEqualTestRuns
+	      COMMAND node tripleEqualTest.js
+	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
 add_test(NAME RedBlackTreeCompiles
 	COMMAND aec RedBlackTree/RedBlackTree.aec
 	      WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})

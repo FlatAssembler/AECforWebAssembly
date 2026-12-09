@@ -317,12 +317,13 @@ std::vector<TreeNode> TreeNode::parseExpression(std::vector<TreeNode> input) {
       std::unordered_set<std::string>
 #endif
       >
-      leftAssociativeBinaryOperators({{".", "->"},
-                                      {"*", "/"},
-                                      {"-", "+"},
-                                      {"<", ">", "=", "<=", ">=", "!="},
-                                      {"and"},
-                                      {"or"}});
+      leftAssociativeBinaryOperators(
+          {{".", "->"},
+           {"*", "/"},
+           {"-", "+"},
+           {"<", ">", "=", "===", "<=", ">=", "!=", "!=="},
+           {"and"},
+           {"or"}});
   for (auto hashTableWithOperators : leftAssociativeBinaryOperators)
     parsedExpression = applyBinaryOperators(
         parsedExpression, hashTableWithOperators, Associativity::left);

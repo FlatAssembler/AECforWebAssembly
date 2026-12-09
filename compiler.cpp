@@ -288,31 +288,31 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
 #ifdef OUTPUT_DEBUG_COMMENTS_IN_ASSEMBLY_COMMENTS
     std::string JSON = context.JSONify();
     if (the_cpp_runtime_library_supports_regexes)
-      JSON = std::regex_replace(JSON, std::regex(R"(;\))"),
+      JSON =
+          std::regex_replace(JSON, std::regex(R"(;\))"),
 #if defined(__GNUC__) && __GNUC__ == 4
-		      // You know, in the world of front-end development, the
-		      // developers doing browser sniffing are often warned to
-		      // make sure that, when testing whether a JavaScript
-		      // environment supports some feature, one needs to make
-		      // sure one does not accidentally **invoke** the very
-		      // feature it is trying to test for. I broke that rule
-		      // here in C++, and my program did not even compile in
-		      // GCC 4.8.5.
-			std::string(
+                             // You know, in the world of front-end development,
+                             // the developers doing browser sniffing are often
+                             // warned to make sure that, when testing whether a
+                             // JavaScript environment supports some feature,
+                             // one needs to make sure one does not accidentally
+                             // **invoke** the very feature it is trying to test
+                             // for. I broke that rule here in C++, and my
+                             // program did not even compile in GCC 4.8.5.
+                             std::string(
 #endif
-		      ";\\)"
+                                 ";\\)"
 #if defined(__GNUC__) && __GNUC__ == 4
-		      )
+                                 )
 #endif
-		      );
+          );
     else {
       std::string tmp;
       for (unsigned int i = 0; i < JSON.size(); i++) {
         if (JSON.substr(i, 2) == ";)") {
           tmp += ";\\)";
           i++;
-        }
-        else
+        } else
           tmp += JSON[i];
       }
       JSON = tmp;
@@ -1588,8 +1588,23 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
         "(" + stringRepresentationOfWebAssemblyType.at(assemblyType) + ".eq\n" +
         convertTo(children[0], strongerType, context).indentBy(1) + "\n" +
         convertTo(children[1], strongerType, context).indentBy(1) + "\n)";
-  }
-  else if (text == "!=" and
+  } else if (text == "===") {
+    if (children.at(0).getType(context) != children.at(1).getType(context))
+      assembly += "(i32.const 0) ;; The types \"" +
+                  children.at(0).getType(context) + "\" and \"" +
+                  children.at(1).getType(context) + "\" are not equal.";
+    else {
+      TreeNode equalsNode("=", lineNumber, columnNumber);
+      equalsNode.children = <%children.at(0), children.at(1)%>;
+      assembly += equalsNode.compile(context);
+    }
+  } else if (text == "!==") {
+    TreeNode notNode("not(", lineNumber, columnNumber);
+    TreeNode tripleEqualNode("===", lineNumber, columnNumber);
+    tripleEqualNode.children = children;
+    notNode.children.push_back(tripleEqualNode);
+    assembly += notNode.compile(context);
+  } else if (text == "!=" and
              context.structureSizes.count(children.at(0).getType(context))) {
     // I am guessing that there is a bug somewhere in the following lines:
     // https://github.com/FlatAssembler/AECforWebAssembly/issues/20
@@ -1615,7 +1630,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
       throw CorruptCompilationContextException(context);
     }
     TreeNode structureComparisonConvertedIntoManyOrNodes("0", lineNumber,
-                                                          columnNumber);
+                                                         columnNumber);
     for (std::string structureMemberName :
          iteratorPointingToTheStructureWeAreComparing->memberNames)
       for (int arrayIndex = 0;
@@ -1635,7 +1650,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
         comparisonNode.children = {leftHandSide, rightHandSide};
         TreeNode orNode("or", lineNumber, columnNumber);
         orNode.children = {comparisonNode,
-                            structureComparisonConvertedIntoManyOrNodes};
+                           structureComparisonConvertedIntoManyOrNodes};
         structureComparisonConvertedIntoManyOrNodes = orNode;
       }
     assembly += structureComparisonConvertedIntoManyOrNodes.compile(context);
@@ -1668,8 +1683,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
         "(" + stringRepresentationOfWebAssemblyType.at(assemblyType) + ".ne\n" +
         convertTo(children[0], strongerType, context).indentBy(1) + "\n" +
         convertTo(children[1], strongerType, context).indentBy(1) + "\n)";
-  }
-  else if (text == "?:")
+  } else if (text == "?:")
     assembly +=
         "(if (result " + stringRepresentationOfWebAssemblyType.at(returnType) +
         ")\n" + convertToInteger32(children[0], context).indentBy(1) +
