@@ -13,7 +13,6 @@
 
 #include "bitManipulations.cpp"
 #include "semanticAnalyzer.cpp"
-#include <ciso646> // Necessary for Microsoft C++ Compiler (for `and` and `or`).
 
 const char *throwNotImplementedException(
     std::string
@@ -1521,7 +1520,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
           << children[1].getType(context) << "\"!" << std::endl;
     auto iteratorPointingToTheStructureWeAreComparing =
         std::find_if(context.structures.begin(), context.structures.end(),
-                     [=](const structure &str) {
+                     [this, context](const structure &str) {
                        return str.name == children[0].getType(context);
                      });
     if (iteratorPointingToTheStructureWeAreComparing ==
@@ -1616,7 +1615,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
           << children[1].getType(context) << "\"!" << std::endl;
     auto iteratorPointingToTheStructureWeAreComparing =
         std::find_if(context.structures.begin(), context.structures.end(),
-                     [=](const structure &str) {
+                     [this, context](const structure &str) {
                        return str.name == children[0].getType(context);
                      });
     if (iteratorPointingToTheStructureWeAreComparing ==
@@ -1721,12 +1720,12 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
     assembly +=
         convertTo(children.at(0), text.substr(0, text.size() - 1), context);
   else if (std::count_if(context.functions.begin(), context.functions.end(),
-                         [=](function someFunction) {
+                         [this](function someFunction) {
                            return someFunction.name == text;
                          })) {
     function functionToBeCalled = *find_if(
         context.functions.begin(), context.functions.end(),
-        [=](function someFunction) { return someFunction.name == text; });
+        [this](function someFunction) { return someFunction.name == text; });
 #ifdef ENABLE_NAMED_FUNCTION_ARGUMENTS
     bool areArgumentsNamed = false;
     for (unsigned int i = 0; i < children.size(); i++)

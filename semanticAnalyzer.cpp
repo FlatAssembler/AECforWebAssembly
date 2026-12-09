@@ -8,7 +8,6 @@
 #include "InvalidTypenameException.cpp"
 #include "NotImplementedException.cpp"
 #include "TreeNode.cpp"
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
 
 std::string getStrongerType(const int lineNumber, const int columnNumber,
                             const std::string firstType,
@@ -199,7 +198,7 @@ std::string TreeNode::getType(const CompilationContext &context) const {
               << "\" is not declared!" << std::endl;
     auto most_similar_variable_iterator = std::max_element(
         context.variableTypes.begin(), context.variableTypes.end(),
-        [=](const std::pair<std::string, std::string>
+        [this](const std::pair<std::string, std::string>
                 first_potentially_similar_variable,
             const std::pair<std::string, std::string>
                 second_potentially_similar_variable) {
@@ -285,7 +284,7 @@ std::string TreeNode::getType(const CompilationContext &context) const {
   }
   auto potentialFunction =
       std::find_if(context.functions.begin(), context.functions.end(),
-                   [=](function fn) { return fn.name == text; });
+                   [this](function fn) { return fn.name == text; });
   if (potentialFunction != context.functions.end()) {
 #define ENABLE_NAMED_FUNCTION_ARGUMENTS
 #ifndef ENABLE_NAMED_FUNCTION_ARGUMENTS
@@ -311,7 +310,7 @@ std::string TreeNode::getType(const CompilationContext &context) const {
               << "\" is not declared!" << std::endl;
     auto most_similar_function_iterator = std::max_element(
         context.functions.begin(), context.functions.end(),
-        [=](const function first_potentially_similar_function,
+        [this](const function first_potentially_similar_function,
             const function second_potentially_similar_function) {
           return
 #ifndef USING_LEVENSTEIN_DISTANCE

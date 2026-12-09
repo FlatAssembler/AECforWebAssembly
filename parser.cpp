@@ -14,7 +14,6 @@
 
 #include "TreeNode.cpp"
 #include <algorithm>
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
 #include <functional>
 
 // TODO: Refactor the parser so that it is more legible. Perhaps we can start by

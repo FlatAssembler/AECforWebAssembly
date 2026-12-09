@@ -8,7 +8,6 @@
 #include "InvalidTypenameException.cpp"
 #include "NotImplementedException.cpp"
 #include "TreeNode.cpp"
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
 
 AssemblyCode
 instantiateGlobalStructure(const structure str, const int offset,

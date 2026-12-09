@@ -8,7 +8,6 @@
 
 #include "TreeNode.cpp"
 #include <algorithm>
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
 
 #define NDEBUG_for_multiline_strings
 
