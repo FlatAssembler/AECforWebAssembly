@@ -8,6 +8,9 @@
 
 #include "TreeNode.cpp"
 #include <algorithm>
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 
 #define NDEBUG_for_multiline_strings
 

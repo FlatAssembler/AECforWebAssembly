@@ -15,6 +15,9 @@
 #include "InvalidTypenameException.cpp"
 #include "NotImplementedException.cpp"
 #include "TreeNode.cpp"
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <typeinfo>
 
 struct test { // When the debugger doesn't work (and I can't get it to

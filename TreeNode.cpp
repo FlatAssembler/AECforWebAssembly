@@ -12,6 +12,9 @@
 #include "compilingContext.cpp"
 #include "stringManipulationHelperFunctions.cpp"
 #include <algorithm> // Or else the latest version of the EMSCRIPTEN C++-to-WebAssembly compiler will output *a ton* of error messages and refuse to compile this program. But, even with this, the program compiles but does not link.
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <cmath>
 #include <iostream>
 #include <iterator>

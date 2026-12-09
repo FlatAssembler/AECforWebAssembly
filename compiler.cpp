@@ -13,6 +13,9 @@
 
 #include "bitManipulations.cpp"
 #include "semanticAnalyzer.cpp"
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 
 const char *throwNotImplementedException(
     std::string

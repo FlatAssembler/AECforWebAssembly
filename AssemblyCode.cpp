@@ -6,6 +6,9 @@
  * information about type and indenting it.
  */
 
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <iterator>
 #include <sstream>
 #include <string>

@@ -8,6 +8,9 @@
 #include "InvalidTypenameException.cpp"
 #include "NotImplementedException.cpp"
 #include "TreeNode.cpp"
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 
 std::string getStrongerType(const int lineNumber, const int columnNumber,
                             const std::string firstType,

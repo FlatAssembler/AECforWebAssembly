@@ -30,6 +30,9 @@ bool the_cpp_runtime_library_supports_regexes = true;
 #include "tests.cpp"
 #include "tokenizer.cpp"
 #include <chrono>
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <exception>
 #include <fstream>
 #include <iostream>
