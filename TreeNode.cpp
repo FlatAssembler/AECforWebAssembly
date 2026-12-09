@@ -11,7 +11,8 @@
 #include "bitManipulations.cpp"
 #include "compilingContext.cpp"
 #include "stringManipulationHelperFunctions.cpp"
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
+#include <algorithm> // Or else the latest version of the EMSCRIPTEN C++-to-WebAssembly compiler will output *a ton* of error messages and refuse to compile this program. But, even with this, the program compiles but does not link.
+#include <ciso646>   // Necessary for Microsoft C++ Compiler.
 #include <cmath>
 #include <iostream>
 #include <iterator>
@@ -130,7 +131,7 @@ public:
         if (!mappingOfAECTypesToWebAssemblyTypes.count(pair.first))
           mappingOfAECTypesToWebAssemblyTypes[pair.first] =
               AssemblyCode::AssemblyType::i32;
-      AECkeywords = std ::
+      AECkeywords = std::
 #if defined(__GNUC__) && (__GNUC__ == 4 && __GNUC_MINOR__ <= 9 ||              \
                           __GNUC__ == 5 && __GNUC_MINOR__ == 1)
           set
