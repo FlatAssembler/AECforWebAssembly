@@ -6,7 +6,9 @@
  * information about type and indenting it.
  */
 
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <iterator>
 #include <sstream>
 #include <string>

@@ -5,7 +5,9 @@
  * easier to do complicated bit manipulation in C++ than in JavaScript.
  */
 
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <cstdint> // Apparently, GCC started to require this with version 13.
 #include <cstring> // Some compilers apparently require this for "memcpy".
 #include <iostream>

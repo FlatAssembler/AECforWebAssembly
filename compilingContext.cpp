@@ -6,7 +6,9 @@
  * Outputting JSON-es seems, in my experience, to be a good way to do that.
  */
 
-#include <ciso646> // Necessary for Microsoft C++ Compiler.
+#ifdef _MSC_VER
+#include <ciso646>
+#endif
 #include <map>
 #include <string>
 #include <vector>
