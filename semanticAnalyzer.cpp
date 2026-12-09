@@ -201,10 +201,15 @@ std::string TreeNode::getType(const CompilationContext &context) const {
               << "\" is not declared!" << std::endl;
     auto most_similar_variable_iterator = std::max_element(
         context.variableTypes.begin(), context.variableTypes.end(),
-        [this](const std::pair<std::string, std::string>
-                first_potentially_similar_variable,
-            const std::pair<std::string, std::string>
-                second_potentially_similar_variable) {
+        [this] /*As of C++20, we cannot simply put `=` between the square
+                  brackets, but we have to write `this`. I've asked a forum
+                  question about why, especially since C++ seems to allow much
+                  more dangerous things to be done implicitly:
+                  https://langdev.stackexchange.com/q/4854/330 */
+        (const std::pair<std::string, std::string>
+             first_potentially_similar_variable,
+         const std::pair<std::string, std::string>
+             second_potentially_similar_variable) {
           return
 #ifndef USING_LEVENSTEIN_DISTANCE
               longest_common_subsequence_length(
@@ -314,7 +319,7 @@ std::string TreeNode::getType(const CompilationContext &context) const {
     auto most_similar_function_iterator = std::max_element(
         context.functions.begin(), context.functions.end(),
         [this](const function first_potentially_similar_function,
-            const function second_potentially_similar_function) {
+               const function second_potentially_similar_function) {
           return
 #ifndef USING_LEVENSTEIN_DISTANCE
               longest_common_subsequence_length(

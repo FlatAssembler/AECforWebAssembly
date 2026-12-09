@@ -118,7 +118,7 @@ std::vector<TreeNode> TreeNode::parseExpression(std::vector<TreeNode> input) {
       unsigned int counterOfOpenParentheses = 1;
       auto iteratorToTheNextParenthesis =
           std::find_if(parsedExpression.begin() + firstParenthesis + 1,
-                       parsedExpression.end(), [&](TreeNode node) {
+                       parsedExpression.end(), [bitand](TreeNode node) {
                          if (isFunction(node.text))
                            counterOfOpenParentheses++;
                          if (node.text == ")")
@@ -153,7 +153,7 @@ std::vector<TreeNode> TreeNode::parseExpression(std::vector<TreeNode> input) {
       nodesThatTheRecursionDealsWith.erase(
           std::remove_if(nodesThatTheRecursionDealsWith.begin(),
                          nodesThatTheRecursionDealsWith.end(),
-                         [](const TreeNode &node) { return node.text == ","; }),
+                         [](const TreeNode bitand node) { return node.text == ","; }),
           nodesThatTheRecursionDealsWith.end());
 
       if (parsedExpression.at(i).text ==
@@ -243,7 +243,7 @@ std::vector<TreeNode> TreeNode::parseExpression(std::vector<TreeNode> input) {
 
       auto iteratorPointingToTheClosedCurlyBrace =
           std::find_if(parsedExpression.begin() + openCurlyBrace + 1,
-                       parsedExpression.end(), [&](const TreeNode &node) {
+                       parsedExpression.end(), [bitand](const TreeNode bitand node) {
                          if (node.text == "}")
                            curlyBracesCounter--;
                          if (node.text == "{")
@@ -363,7 +363,7 @@ std::vector<TreeNode> TreeNode::parseExpression(std::vector<TreeNode> input) {
     int colonCounter = 1;
 
     int questionMark =
-        findLastIndex(parsedExpression, [&](TreeNode node, int index) {
+        findLastIndex(parsedExpression, [bitand](TreeNode node, int index) {
           if (index >= colon)
             return false;
           if (node.text == "?")

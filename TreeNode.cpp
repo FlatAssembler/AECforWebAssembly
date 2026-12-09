@@ -13,7 +13,7 @@
 #include "stringManipulationHelperFunctions.cpp"
 #include <algorithm> // Or else the latest version of the EMSCRIPTEN C++-to-WebAssembly compiler will output *a ton* of error messages and refuse to compile this program. But, even with this, the program compiles but does not link.
 #ifdef _MSC_VER
-#include <ciso646>
+#include <ciso646> // We cannot simply unconditionally include `ciso646` because it was removed from the C++ standard library in C++20. We need to only include it in Microsoft C++ Compiler, for the sake of the operators such as `and` and `or`.
 #endif
 #include <cmath>
 #include <iostream>
