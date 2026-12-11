@@ -1565,9 +1565,10 @@ emcc -o aec.js AECforWebAssembly.cpp -s NODERAWFS=1 -s ALLOW_MEMORY_GROWTH=1 -s 
           >this pull request</a
         >.<br />
         <b>UPDATE</b> on 11/12/2026: In order to target NodeJS 24, you need to
-        add <code>-s WASM_ASYNC_COMPILATION=0</code> to the EMSCRIPTEN, or else
-        the NodeJS 24 will complain that the <code>.wasm</code> file supposedly
-        does not exist.<br />
+        add <code class="inline_code">-s WASM_ASYNC_COMPILATION=0</code> to the
+        EMSCRIPTEN, or else the NodeJS 24 will complain that the
+        <code class="inline_code">.wasm</code> file supposedly does not exist. I
+        believe that's a bug in NodeJS.<br />
         <b>UPDATE</b> on 05/05/2023: Here is how you can cross-compile my
         AEC-to-WebAssembly compiler from Windows to 64-bit Linux using Docker:
         <pre class="LinuxShell">
@@ -2142,6 +2143,10 @@ EndFunction</pre>
               <span class="inline_code">&lt;</span>
               <span class="inline_code">&gt;</span>
               <span class="inline_code">=</span>
+              <span class="inline_code">!=</span>
+              <span class="inline_code">&lt;=</span>
+              <span class="inline_code">&gt;=</span>
+              <span class="inline_code">===</span>
             </td>
           </tr>
           <tr>
