@@ -508,12 +508,20 @@
             See also:<br />
             <u
               style="color: #0077ff"
-              onclick="window.open('http://flatassembler.github.io/toponyms.html'); window.close();"
+              onclick="
+                window.open('http://flatassembler.github.io/toponyms.html');
+                window.close();
+              "
               >Croatian Toponyms</u
             ><br />
             <u
               style="color: #0077ff"
-              onclick="window.open('http://flatassembler.github.io/Indo-Austronesian.html'); window.close();"
+              onclick="
+                window.open(
+                  'http://flatassembler.github.io/Indo-Austronesian.html'
+                );
+                window.close();
+              "
               >Indo-Austronesian</u
             >
           </div>
@@ -871,11 +879,13 @@
             href="https://github.com/FlatAssembler/ArithmeticExpressionCompiler/raw/master/seminar/PojednostavljeniSeminar.pdf"
             >have</a
           >
-          <a href="https://picoblaze-simulator.sourceforge.io/PicoBlaze.doc">written</a> I have often made
-          comparisons between human languages and programming languages, I am
-          not entirely convinced the similarity between human languages and
-          programming languages is anything more than superficial (Look up
-          &quot;<i>pseudo-coordination</i>&quot; - it is a grammatical
+          <a href="https://picoblaze-simulator.sourceforge.io/PicoBlaze.doc"
+            >written</a
+          >
+          I have often made comparisons between human languages and programming
+          languages, I am not entirely convinced the similarity between human
+          languages and programming languages is anything more than superficial
+          (Look up &quot;<i>pseudo-coordination</i>&quot; - it is a grammatical
           construction found in many languages, including English, which can
           hardly be explained by structural or generative theories of the
           syntax. Or, probably a less extreme example, &quot;<i
@@ -949,7 +959,9 @@
           Architecture classes, and my Computer Architecture professor Ivan
           Aleksi asked me to create it so that laboratory exercises can be done
           from home (in case real laboratory exercises need to be canceled due
-          to the pandemic). It did not fill its original purpose, because physical laboratory exercises were not actually cancelled, but it did grow into an international open-source project.</span
+          to the pandemic). It did not fill its original purpose, because
+          physical laboratory exercises were not actually cancelled, but it did
+          grow into an international open-source project.</span
         ><br />
         <br /><b id="Platforms">What platforms can be targeted now</b><br />
         Right now, I've written two compilers for the AEC language. First, I
@@ -1039,7 +1051,10 @@
         doing deep copies of C++ objects (wasting time and memory), and quite a
         few of them being using potentially uninitialized variables in
         JavaScript. If you want to collaborate with me, perhaps one of the first
-        things to do is fix those bugs found by static analysis. (<i>UPDATE: Unfortunately, the LGTM Internet service for static analysis is no longer available.</i>)<br />
+        things to do is fix those bugs found by static analysis. (<i
+          >UPDATE: Unfortunately, the LGTM Internet service for static analysis
+          is no longer available.</i
+        >)<br />
         <b>UPDATE</b> on 28/08/2021: As a part of a paper I have written in my
         economics class, I have explained why I chose to target WebAssembly and
         why I think WebAssembly will revolutionalize compilers:
@@ -1055,12 +1070,13 @@
               za mašine bazirane na stogu, i mislim da će se svatko tko je
               napravio i najjednostavniji compiler s time složiti. Korištenje
               registara kakvi postoje u fizičkim procesorima zahtijeva
-              komplicirane algoritme, koji uključuju problem bojanja grafova. Compilerima nije važno ima li dovoljno
-              registara da se sve varijable pohrane u registar, jer compileri
-              lako stave varijable u memoriju i vode računa gdje su. Compilerima
-              koji optimiziraju kod smeta postojanje nevažnih instrukcija u
-              asemblerskom jeziku, jer im je onda teško procijeniti je li
-              asemblerski kod koji ih koristi optimalniji ili manje optimalan.
+              komplicirane algoritme, koji uključuju problem bojanja grafova.
+              Compilerima nije važno ima li dovoljno registara da se sve
+              varijable pohrane u registar, jer compileri lako stave varijable u
+              memoriju i vode računa gdje su. Compilerima koji optimiziraju kod
+              smeta postojanje nevažnih instrukcija u asemblerskom jeziku, jer
+              im je onda teško procijeniti je li asemblerski kod koji ih koristi
+              optimalniji ili manje optimalan.
             </li>
             <li>
               Moramo osigurati da taj asemblerski kod mogu relativno lagano
@@ -1341,7 +1357,15 @@ node analogClock
             ><img
               style="height: 1em"
               src="https://atheistforums.org/images/smilies/huh.gif"
-              onerror="this.onerror=function(){this.onerror=null;this.src='https://www.theflatearthsociety.org/forum/Smileys/default/undecided.gif';};this.src='https://philosophicalvegan.com/images/smilies/icon_question.gif'"
+              onerror="
+                this.onerror = function () {
+                  this.onerror = null;
+                  this.src =
+                    'https://www.theflatearthsociety.org/forum/Smileys/default/undecided.gif';
+                };
+                this.src =
+                  'https://philosophicalvegan.com/images/smilies/icon_question.gif';
+              "
               alt="&#10068;&#128580;"
           /></span>
           Make my compiler output <a href="http://asmjs.org/">asm.js</a> as
@@ -1350,7 +1374,15 @@ node analogClock
             ><img
               style="height: 1em"
               src="https://atheistforums.org/images/icons/thumbsdown.gif"
-              onerror="this.onerror=function(){this.onerror=null;this.src='https://www.theflatearthsociety.org/forum/Smileys/default/angry.gif';};this.src='https://philosophicalvegan.com/images/smilies/icon_rolleyes.gif'"
+              onerror="
+                this.onerror = function () {
+                  this.onerror = null;
+                  this.src =
+                    'https://www.theflatearthsociety.org/forum/Smileys/default/angry.gif';
+                };
+                this.src =
+                  'https://philosophicalvegan.com/images/smilies/icon_rolleyes.gif';
+              "
               alt="&#128078;" /></span
         ></i>
         (If you really need the AEC programs to work in old browsers, perhaps
@@ -1525,19 +1557,21 @@ node analogClock
         <b>UPDATE</b> on 09/01/2023: Here is how my AEC-to-WebAssembly compiler
         can be compiled using latest Emscripten:
         <pre class="LinuxShell">
-emcc -o aec.js AECforWebAssembly.cpp -s NODERAWFS=1 -s ALLOW_MEMORY_GROWTH=1 -s TOTAL_STACK=4MB -O3</pre
-        >
+emcc -o aec.js AECforWebAssembly.cpp -s NODERAWFS=1 -s ALLOW_MEMORY_GROWTH=1 -s TOTAL_STACK=4MB -O3</pre>
         Previous versions of Emscripten did not require
         <span class="inline_code">-s TOTAL_STACK=4MB</span>, but the latest
         version does, because of
         <a href="https://github.com/emscripten-core/emscripten/pull/18191"
           >this pull request</a
         >.<br />
+        <b>UPDATE</b> on 11/12/2026: In order to target NodeJS 24, you need to
+        add <code>-s WASM_ASYNC_COMPILATION=0</code> to the EMSCRIPTEN, or else
+        the NodeJS 24 will complain that the <code>.wasm</code> file supposedly
+        does not exist.<br />
         <b>UPDATE</b> on 05/05/2023: Here is how you can cross-compile my
         AEC-to-WebAssembly compiler from Windows to 64-bit Linux using Docker:
         <pre class="LinuxShell">
-PS E:\My programs\AECforWebAssembly> docker run --rm -v "$($PWD):/usr/src/myapp" -w /usr/src/myapp gcc:13.1 g++ -o aec.elf AECforWebAssembly.cpp -static -O3</pre
-        >
+PS E:\My programs\AECforWebAssembly> docker run --rm -v "$($PWD):/usr/src/myapp" -w /usr/src/myapp gcc:13.1 g++ -o aec.elf AECforWebAssembly.cpp -static -O3</pre>
         Of course, you should replace <span class="inline_code">13.1</span> with
         the version of GCC you want to use. The newer the GCC version, the more
         optimized the output will be, but you are risking running into trouble
@@ -1602,8 +1636,10 @@ PS E:\My programs\AECforWebAssembly> docker run --rm -v "$($PWD):/usr/src/myapp"
         <span class="inline_code">"^\\d+\\.\\d*$"</span> is of the type
         <span class="inline_code">Decimal64</span> and is also passed unchanged
         to the assembler (or, in case it is to be assigned as an initial value
-        of a global variable, it is converted to IEEE754 hexadecimal, with the number itself being the single-line comment following the <span class="inline_code">(data 0 (i32.const...</span> declaration). In AEC
-        for x86, a token which matches the regular expression
+        of a global variable, it is converted to IEEE754 hexadecimal, with the
+        number itself being the single-line comment following the
+        <span class="inline_code">(data 0 (i32.const...</span> declaration). In
+        AEC for x86, a token which matches the regular expression
         <span class="inline_code">"^\\d+\\.\\d*$"</span> is, just like all
         numbers, of type <span class="inline_code">Decimal32</span> and is
         always converted to IEEE754 hexadecimal (unless it's run in a JavaScript
@@ -1649,8 +1685,7 @@ CharacterPointer first := R"(
 Function multiLineStringTest() Which Returns Integer32 Does
   Return strlen(first) = strlen(second) and strlen(second) = strlen(third)
          and strlen(third) = strlen("\\\"Hello world!\"\\") + 2;
-EndFunction</pre
-        >
+EndFunction</pre>
         The support for multi-line strings will probably never be added to the
         AEC-to-x86 compiler, since AEC-to-x86 compiler does not tokenize the
         whole program before compiling, but tokenizes line-by-line, so it would
@@ -1680,7 +1715,11 @@ EndFunction</pre
         <a
           href="https://www.reddit.com/r/ProgrammingLanguages/comments/10oe423/how_does_your_programming_language_implement/?utm_source=share&utm_medium=web2x&context=3"
           >Reddit thread about that</a
-        >. And keep in mind that <a href="https://www.reddit.com/r/AskProgramming/s/VQ90WhzS34">JavaScript-type multiline strings are very hard to syntactically highlight properly</a>.<br />
+        >. And keep in mind that
+        <a href="https://www.reddit.com/r/AskProgramming/s/VQ90WhzS34"
+          >JavaScript-type multiline strings are very hard to syntactically
+          highlight properly</a
+        >.<br />
         <b>UPDATE</b> on 23/09/2021: Until the version
         <span class="inline_code">v2.1.2</span> (not released as of the time of
         writing this, but it can be built from source), there was a bug in the
@@ -1698,8 +1737,7 @@ Integer32 nasumican_broj := 9_907;
 Function nasumican_broj() Which Returns Integer16 Does
 	Return nasumican_broj := mod(nasumican_broj * 48_271, 2_147_483_647);
 	// Ovo radi isto što i minstd_rand radi u C++-u.
-EndFunction</pre
-        >
+EndFunction</pre>
         It implements a
         <a href="http://cplusplus.com/reference/random/minstd_rand/"
           >simple pseudo-random generator</a
@@ -1821,8 +1859,7 @@ Integer32 directionX[4]    := { 0, 1, 0, -1},
         <pre>DataType name_of_the_array[size];</pre>
         They can be initialized as follows:
         <pre>
-DataType name_of_the_array[size] := {first_element, second_element...};</pre
-        >
+DataType name_of_the_array[size] := {first_element, second_element...};</pre>
         Note that, unlike in C, if you put only one element in the initializer
         list (between <span class="inline_code">{</span> and
         <span class="inline_code">}</span>), only the first element is
@@ -1858,8 +1895,7 @@ DataType name_of_the_array[size] := {first_element, second_element...};</pre
     logString("Empty signature has length of: ");
     logInteger(strlen(signature));
     logString("\n");
-    strcat(signature, " Analog Clock for WebAssembly\n");</pre
-        >
+    strcat(signature, " Analog Clock for WebAssembly\n");</pre>
         To get or assign the value to the thing a pointer points to, you use the
         <span class="inline_code">ValueAt(</span> operator, like this (excerpt
         from
@@ -1870,15 +1906,15 @@ DataType name_of_the_array[size] := {first_element, second_element...};</pre
         >):
         <pre>
       ValueAt(originalni_niz + donja_granica) :=
-                ValueAt(originalni_niz + donja_granica + 1);</pre
-        >
+                ValueAt(originalni_niz + donja_granica + 1);</pre>
         Makes a lot more sense to me than to use the same operator as for the
         multiplication, like C or C++ do (they use
         <span class="inline_code">*</span> for both of those things). Using the
         same operator for declaring a pointer as for multiplication in fact
         makes C and C++ significantly more difficult to parse in some cases,
-        this is called the <i>typedef problem</i> or <i>lexer hack</i>. In C and C++, the statement
-        <span class="inline_code">first * second;</span> can mean both &quot;<i
+        this is called the <i>typedef problem</i> or <i>lexer hack</i>. In C and
+        C++, the statement <span class="inline_code">first * second;</span> can
+        mean both &quot;<i
           >Declare a pointer to the type named
           <span class="inline_code">first</span>, and name that pointer
           <span class="inline_code">second</span>.</i
@@ -1937,8 +1973,7 @@ DataType name_of_the_array[size] := {first_element, second_element...};</pre
                                          9,   10,  40,
                                          50,  90,  100,
                                          400, 500, 900,
-                                         1000};</pre
-        >
+                                         1000};</pre>
         <b>UPDATE</b> on 10/04/2023: For now, if you need to implement an
         algorithm that uses multi-dimensional arrays, you can write it in a
         relatively-legible manner by writing helper functions. I was doing that
@@ -1949,8 +1984,7 @@ Function f(Integer16 i, Integer16 j) Which Returns Integer16 Does
   // polja. Kada u svoj AEC compiler još nisam implementirao dvodimenzionalna
   // polja...
   Return 20 * i + j;
-EndFunction</pre
-        >
+EndFunction</pre>
         And, after that...
         <pre>
         matrica[f(i, j)] := (matrica[f(i - 1, 0)] *
@@ -1960,8 +1994,7 @@ EndFunction</pre
                             (j + 1 < broj_stupaca ?
                              matrica[f(i - 1, j + 1)] : 0))) /
                             matrica[f(i - 1 , 0)];
-</pre
-        >
+</pre>
         You can also use that technique to deal with big integers, see
         <a href="multiplying-strings-aec.html"
           >this solution to Leetcode 43 (multiplying two large numbers the
@@ -1977,8 +2010,7 @@ EndFunction</pre
         broj_vec_poredanih_podniza  :=
         broj_pokretanja_QuickSorta  :=
         broj_pokretanja_MergeSorta  :=
-        broj_pokretanja_SelectSorta := 0;</pre
-        >
+        broj_pokretanja_SelectSorta := 0;</pre>
         After that, all 5 variables will be 0. You can't do that in AEC for x86.
         In AEC for WebAssembly, assignment statements end with a semicolon
         <span class="inline_code">;</span> and can run across multiple lines. In
@@ -2192,8 +2224,7 @@ EndFunction</pre
         not(not(mod(velicina_niza, 64 * 1024 / 4))) &gt;
         prijasnja_velicina_niza / (64 * 1024 / 4) +
         not(not(mod(prijasnja_velicina_niza, 64 * 1024 / 4))) or
-        prijasnja_velicina_niza = 0</pre
-        >
+        prijasnja_velicina_niza = 0</pre>
         Namely, <span class="inline_code">not(not(x))</span> returns
         <span class="inline_code">1</span> if
         <span class="inline_code">x</span> is not
@@ -2211,8 +2242,7 @@ Function xor(Integer32 first,
      Which Returns Integer32 Does
         //I hope people will like the way I named the bit-operators.
         Return (first and invertBits(second)) or (invertBits(first) and second);
-EndFunction</pre
-        >
+EndFunction</pre>
         As you can see, there is a built-in
         <span class="inline_code">invertBits(Integer32 x)</span> function which
         inverts the bits in an integer. Internally, it
@@ -2233,16 +2263,14 @@ Function xor_using_assembly(Integer32 first,
 )
 )assembly");
 EndFunction
-	</pre
-        >
+	</pre>
         <b id="chained_comparisons">UPDATE</b> on 28/04/2024: I've implemented
         the chained comparisons operators. For instance, this function:
         <pre>
 Function testChainedComparisons() Which Returns Integer32 Does
 	Return (1 &lt; 2 &lt; 3) and not(2 &lt; 3 &lt; 1) and (-3 &lt; -2 &lt; -1);
 EndFunction
-	</pre
-        >
+	</pre>
         It returns 1 if it is compiled using AECforWebAssembly v2.8.0 (not
         released as of writing this), but it returns 0 if it's compiled with
         AECforWebAssembly v2.7.0.<br />
@@ -2292,8 +2320,7 @@ Function test() Which Returns Integer32 Does
 	Integer16 resultOfComparison := a &lt;= b() &lt;= c;
 	Return counter;
 EndFunction
-	</pre
-        >
+	</pre>
         <del
           ><b>TODO</b>: Implement a less-than-or-equal-to operator
           <span class="inline_code">&lt;=</span> and a greater-than-or-equal-to
@@ -2366,8 +2393,7 @@ EndFunction
             i         :=        i + 1;
         Else
             output[i] := ' ';
-        EndIf</pre
-        >
+        EndIf</pre>
         If there is an <span class="inline_code">ElseIf</span> token inside the
         <span class="inline_code">If</span>-statement, there, of course, doesn't
         need to be an <span class="inline_code">Else</span> token:
@@ -2379,8 +2405,7 @@ EndFunction
             ElseIf j=2 and (output[i + 1]=' ' and
                 output[i - windowWidth] = 'x') Then
                 output[i] := ' ';
-            EndIf</pre
-        >
+            EndIf</pre>
         Note that, unlike in Ada or VHDL, there is no semicolon after the
         <span class="inline_code">EndIf</span> token. That is, you can put the
         semicolon <span class="inline_code">;</span> after
@@ -2428,8 +2453,7 @@ Function signum(Integer32 number) Which Returns Integer32 Does
                                0 //signum of that number is 0.
                                : //else...
                                1; //The signum of that number is 1.
-EndFunction</pre
-        >
+EndFunction</pre>
         In AEC for x86, the condition after
         <span class="inline_code">ElseIf</span> ends with a newline, rather than
         with a <span class="inline_code">Then</span> token.<br />
@@ -2546,8 +2570,7 @@ Function gcd(Integer32 a, Integer32 b) Which Returns Integer32 Does
 		 */
 	EndWhile
 	Return a;
-EndFunction</pre
-        >
+EndFunction</pre>
         Even in C++, it is generally agreed upon that using the conditional
         operator on the left-hand side of the assignment is very bad style which
         makes programs unnecessarily more difficult to read, and JavaScript does
@@ -2632,8 +2655,7 @@ EndFunction</pre
             EndIf
             b:=mod(b,a);
         EndIf
-    EndWhile</pre
-        >
+    EndWhile</pre>
         It uses the built-in function
         <span class="inline_code">mod(Integer64 a, Integer64 b)</span> to get
         the remainder of the division. AEC for x86 supports it both for integers
@@ -2644,8 +2666,7 @@ EndFunction</pre
         <pre>
 Function fmod(Decimal32 a, Decimal32 b) Which Returns Decimal32 Does
     Return a - b * Integer32(a / b);
-EndFunction</pre
-        >
+EndFunction</pre>
         It might actually be a good idea to use
         <span class="inline_code">Integer64(</span> instead of
         <span class="inline_code">Integer32(</span>, because there is no
@@ -2750,8 +2771,7 @@ Function test() Which Returns Integer32 Does //Should return 124
 	EndWhile
 	Return ret;
 EndFunction
-  </pre
-        >
+  </pre>
         Internally, the compiler counts how many if-s there are to the nearest
         loop and it outputs that number in a break command in case of a
         continue, and it outputs that number plus one in case of a break.
@@ -2766,8 +2786,7 @@ EndFunction
         <pre>
 //Let's import some functions useful for debugging from JavaScript...
 Function logString(CharacterPointer str) Which Returns Nothing Is External;
-Function logInteger(Integer32 int) Which Returns Nothing Is External;</pre
-        >
+Function logInteger(Integer32 int) Which Returns Nothing Is External;</pre>
         So, function declaration starts with a
         <span class="inline_code">Function</span> token. After it, comes a
         function name (ending with an open parenthesis
@@ -2812,8 +2831,7 @@ Function empty_function(Character charArgument:='A',
                         Decimal64 doubleArgument:=pi)
          Which Returns Nothing Does
     //It does nothing, but the compiler should still generate valid code.
-EndFunction</pre
-        >
+EndFunction</pre>
         Now, if you call such a function with fewer than 6 arguments, the
         compiler will not complain, but will supply the rest with default
         values. Note that this will not work when calling an AEC function from
@@ -2919,8 +2937,7 @@ Function namedArgumentsTest() Which Returns Integer32 Does
     Return 15;
   EndIf
   Return 0;
-EndFunction</pre
-        >
+EndFunction</pre>
         So, named function arguments are using the
         <span class="inline_code">:=</span> operator, the same as the
         assignment. I think that makes a lot of sense. I have made a
@@ -2956,8 +2973,7 @@ Function empty_function(Character charArgument:='A',
                         Decimal64 doubleArgument:=pi)
          Which Returns Nothing Does
     //It does nothing, but the compiler should still generate valid code.
-EndFunction</pre
-        >
+EndFunction</pre>
         I made that v2.7.0 release while I was high on drugs (0.75 mg of
         Alprazolam), so I cannot promise you I did everything properly.
         <br />
@@ -2967,8 +2983,7 @@ EndFunction</pre
 Structure Point Consists Of
     Decimal32 x,y,z;
     Integer16 number_of_dimensions;
-EndStructure</pre
-        >
+EndStructure</pre>
         <del
           >However, the compiler crashes if you insert them in a real program
           (rather than just in a parser test).</del
@@ -2999,7 +3014,21 @@ EndStructure</pre
           structures. If you have trouble understanding the N-Queens Puzzle
           program, I'd suggest you to first look into the
           <a href="permutationsTest.html">Permutations Test</a>, as it is based
-          on the same algorithm. You also have <a href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/blob/master/permutations.psm">the Permutations Algorithm</a> and <a href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/blob/master/nQueensPuzzle.psm">N-Queens Puzzle</a> as example programs written in the PicoBlaze assembly language, which you can run in <a href="https://picoblaze-simulator.sourceforge.io/">my PicoBlaze assembler and emulator</a>.<br />
+          on the same algorithm. You also have
+          <a
+            href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/blob/master/permutations.psm"
+            >the Permutations Algorithm</a
+          >
+          and
+          <a
+            href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/blob/master/nQueensPuzzle.psm"
+            >N-Queens Puzzle</a
+          >
+          as example programs written in the PicoBlaze assembly language, which
+          you can run in
+          <a href="https://picoblaze-simulator.sourceforge.io/"
+            >my PicoBlaze assembler and emulator</a
+          >.<br />
           UPDATE on 28/04/2021: I have started a
           <a href="https://www.forum.hr/showthread.php?t=1243515"
             >forum thread</a
@@ -3043,8 +3072,7 @@ Function spaghetti() Which Returns Integer32 Does {
   Return ValueAt(ListNodePointer(pointer)).value;
 }
 EndFunction;
-	</pre
-        >
+	</pre>
         The assembly code that the AEC compiler produces for structure
         assignments is slower than one produced by C++ compilers, but, in my
         opinion, the assembly code by AEC behaves way more intuitively in cases
@@ -3076,8 +3104,7 @@ InstantiateStructure QuadraticEquationSolution solution[1 * 2 * 3];
  *       local variable. I suppose it has something to do with the fact that
  *       it is an array of nested structures.
  */
-</pre
-        >
+</pre>
         <b>UPDATE</b> on 31/08/2021: I have found a
         <a
           href="https://github.com/FlatAssembler/AECforWebAssembly/commit/8747e0ef33238ab3a598e187da6c0b490bafbc31"
@@ -3118,8 +3145,7 @@ Function test() Which Returns Integer32 Does
 	InstantiateStructure Point myPoint;
 	Return areStringsEqual(TypeOf(myPoint),"Point") and areStringsEqual(TypeOf("Hello world!"),"CharacterPointer");
 EndFunction
-	</pre
-        >
+	</pre>
         Maybe it comes useful to somebody when debugging programs, or to me when
         debugging the compiler. However, as of the version
         <span class="inline_code">v3.1.0</span>, there is
@@ -3174,8 +3200,7 @@ Function zauzmi_memorijske_stranice(Integer32 broj_stranica) Which Returns
     Return nova_adresa_u_stranicama * 64 * 1024; //Na JavaScript Virtualnoj
                                                  //Ma&#353;ini, jedna stranica
                                                  //(page) iznosi 64 KB.
-EndFunction</pre
-        >
+EndFunction</pre>
         Remember that string tokens put next to each other are concatenated by
         the tokenizer into one string token. Or, in newer versions of the
         AEC-to-WebAssembly compiler, you can use
@@ -3198,8 +3223,7 @@ Function sqrt(Decimal32 x) Which Returns Decimal32 Does {
 	(local.get 0)
 ))multiline");
   }
-  EndIf;</pre
-        >
+  EndIf;</pre>
         <del
           ><b>TODO</b>: Implement a GCC-and-CLANG-style inline assembly, where
           you can access variables from assembly by their names (rather than
@@ -3224,8 +3248,7 @@ Function sqrt(Decimal32 x) Which Returns Decimal32 Does {
 	)
 ))multiline");
   }
-  EndIf;</pre
-        >
+  EndIf;</pre>
         In order to enable modifying the variables from inline assembly, the
         compiler will not insert assembly code loading that variable, but
         assembly code representing a pointer to that variable. In this case, it
@@ -3316,8 +3339,7 @@ Function sin(Decimal32 degrees) Which Returns Decimal32 Does
         i      :=               i + epsilon;
     EndWhile
     Return tmpsin;
-EndFunction</pre
-        >
+EndFunction</pre>
         Or, you may use the Taylor Series. But I think this obeys the KISS (keep
         it simple, stupid) principle better. Note that you can't call the
         JavaScript <span class="inline_code">Math.sin</span> and similar
@@ -3428,8 +3450,7 @@ Function atan2(Decimal32 y, Decimal32 x) Which Returns Decimal32 Does {
   }
   EndIf;
 }
-EndFunction;</pre
-        >
+EndFunction;</pre>
         <br /><b id="String">String manipulation</b><br />
         AEC for x86 doesn't support string manipulation at all, it doesn't have
         a character type. AEC for WebAssembly is about as good at C manipulation
@@ -3501,8 +3522,7 @@ Function convertIntegerToString(CharacterPointer string,
     ValueAt(string + i) := 0;
     reverseString(string);
     Return i;
-EndFunction</pre
-        >
+EndFunction</pre>
         To delete a character from a string, you can use the following function
         from the
         <a
@@ -3520,8 +3540,7 @@ Function izbrisi_znak_iz_stringa(CharacterPointer mjesto_u_stringu)
                      mjesto_u_stringu += 1;
                EndWhile
 EndFunction
-	  </pre
-        >
+	  </pre>
         <b>TODO</b>: Build some useful string manipulation into AEC, at least
         ones for converting numbers to strings and vice versa.<br />
         <br /><b id="AdvancedArray">Advanced array manipulation</b><br />
@@ -3623,8 +3642,7 @@ While i < n | i = n
 	EndIf
 	i := i + 1
 EndWhile
-fib(n)</pre
-        >
+fib(n)</pre>
         And here is its near-equivalent in the WebAssembly dialect of AEC:
         <pre>
 Function fib(Integer16 n) Which Returns Decimal64 Does
@@ -3641,8 +3659,7 @@ Function fib(Integer16 n) Which Returns Decimal64 Does
      i += 1;
   EndWhile
   Return fib[n];
-EndFunction</pre
-        >
+EndFunction</pre>
         You can read slightly more about it at the beginning of the
         <a href="https://github.com/FlatAssembler/AECforWebAssembly#limitations"
           >Limitations section of the README</a
@@ -3692,8 +3709,8 @@ EndFunction</pre
             Come on now, I have written a programming language that compiles to
             WebAssembly, I know that stuff [about WebAssembly].
           </div>
-          you've also written a logarithmic function that runs in an infinite loop if
-          the input is close to 1<br />
+          you've also written a logarithmic function that runs in an infinite
+          loop if the input is close to 1<br />
           you're trying to compare sort functions written in an interpreted
           language to those provided by that language in its native VM<br />
           you're overfitting measurement data to come up with a completely
@@ -3837,14 +3854,18 @@ Function freeUpTheTree(PointerToTreeNode tree) Which Returns Nothing Does {
   freeTreeNode(tree);
 }
 EndFunction;
-  </pre
-        >
+  </pre>
         So, in other words, I think you should make a global array of TreeNode
         structures, and make another array to track which elements of that array
         are actually being used and which ones aren't. And write functions which
-        allow you to allocate a TreeNode and deallocate a TreeNode.<br/>
-UPDATE on 27/12/2025: I've made <a href="https://aecforwebassembly.sourceforge.io/vizualizacija_stabala.ppt">a PowerPoint presentation about me making visualizations of tree-based algorithms in AEC.</a>
-<br /><br />
+        allow you to allocate a TreeNode and deallocate a TreeNode.<br />
+        UPDATE on 27/12/2025: I've made
+        <a
+          href="https://aecforwebassembly.sourceforge.io/vizualizacija_stabala.ppt"
+          >a PowerPoint presentation about me making visualizations of
+          tree-based algorithms in AEC.</a
+        >
+        <br /><br />
         UPDATE on 11/03/2025: One of the things that I was wondering about while
         learning WebAssembly is why is WebAssembly designed to be so
         future-proof in some ways (such as requiring an additional dummy
@@ -3863,9 +3884,54 @@ UPDATE on 27/12/2025: I've made <a href="https://aecforwebassembly.sourceforge.i
         >. In case you cannot open it, try opening
         <a href="https://flatassembler.github.io/compiler-theory-latin.mp4"
           >this MP4 file</a
-        >. This video, for a reason that escapes me, went relatively viral.<br/><br/>
-	UPDATE on 27/12/2025: You know, we computer engineers frequently debate whether there should be more programming languages in common use or less programming languages in common use. The arguments for the thesis that there should be fewer languages in common use are, of course, that useful libraries written in one programming language are often prohibitively difficult to use in another programming language due to interoperability issues. Proponents of the thesis that there should be more programming languages (including me at the time I designed and implemented AEC) generally respond by saying that Artificial Intelligence will soon solve those problems. However, we are more than 3 years into the AI revolution, we have probably already reached the point of diminishing returns, and it seems more and more obvious to me that that argument is false. In <a href="https://aecforwebassembly.sourceforge.io/vizualizacija_stabala.ppt">the presentation</a>, I am talking about how GitHub Copilot, when you attempt to use it for Vibe Coding, is often writing gibberish <b>precisely</b> when it is supposed to write code for the interaction between the JavaScript program and the AEC program. It, for example, set the AEC compiler to think it is targetting a browser (rather than WASI), and then tried to communicate from JavaScript using typed arrays. That will not work, you should use DataView then, because the AEC compiler does not make sure the global variables are aligned when targetting a browser. There was a simple solution: add <span class="inline_code">#target WASI</span> to the beginning of the AEC program, but that's just managing the problem, rather than curing it. Even different dialects of JavaScript can be a problem: the AI tried to do <span class="inline_code">export class</span> from a <span class="inline_code">.js</span>, which it can only do from a <span class="inline_code">.m</span> file. And I seriously doubt the AI would have attempted to delete a key from the AVL tree using <span class="inline_code">Array.splice</span> if everything was written in JavaScript. I think the AI only made such an egregious mistake because a part of the program was written in AEC. That's why I think this &quot;<i>Well, AI will soon fix the interoperability issues.</i>&quot; argument for making new programming languages is wrong.<br/>
-	Though, it does seem plausible to me that, in the near future, the programming languages will be modified to better suit the needs of AI. When I was vibe-coding in AEC, one problem that repeated itself again and again was that AI assumed that AEC supported the inequality <span class="inline_code">!=</span> operator and was using it. That's why, in the version v3.5.0, I added the support for that operator, to make vibe-coding in AEC less annoying. I've opened <a href="https://www.reddit.com/r/hreddit/s/Av9h3hRpPV">a Reddit thread about that</a>.
+        >. This video, for a reason that escapes me, went relatively viral.<br /><br />
+        UPDATE on 27/12/2025: You know, we computer engineers frequently debate
+        whether there should be more programming languages in common use or less
+        programming languages in common use. The arguments for the thesis that
+        there should be fewer languages in common use are, of course, that
+        useful libraries written in one programming language are often
+        prohibitively difficult to use in another programming language due to
+        interoperability issues. Proponents of the thesis that there should be
+        more programming languages (including me at the time I designed and
+        implemented AEC) generally respond by saying that Artificial
+        Intelligence will soon solve those problems. However, we are more than 3
+        years into the AI revolution, we have probably already reached the point
+        of diminishing returns, and it seems more and more obvious to me that
+        that argument is false. In
+        <a
+          href="https://aecforwebassembly.sourceforge.io/vizualizacija_stabala.ppt"
+          >the presentation</a
+        >, I am talking about how GitHub Copilot, when you attempt to use it for
+        Vibe Coding, is often writing gibberish <b>precisely</b> when it is
+        supposed to write code for the interaction between the JavaScript
+        program and the AEC program. It, for example, set the AEC compiler to
+        think it is targetting a browser (rather than WASI), and then tried to
+        communicate from JavaScript using typed arrays. That will not work, you
+        should use DataView then, because the AEC compiler does not make sure
+        the global variables are aligned when targetting a browser. There was a
+        simple solution: add <span class="inline_code">#target WASI</span> to
+        the beginning of the AEC program, but that's just managing the problem,
+        rather than curing it. Even different dialects of JavaScript can be a
+        problem: the AI tried to do
+        <span class="inline_code">export class</span> from a
+        <span class="inline_code">.js</span>, which it can only do from a
+        <span class="inline_code">.m</span> file. And I seriously doubt the AI
+        would have attempted to delete a key from the AVL tree using
+        <span class="inline_code">Array.splice</span> if everything was written
+        in JavaScript. I think the AI only made such an egregious mistake
+        because a part of the program was written in AEC. That's why I think
+        this &quot;<i>Well, AI will soon fix the interoperability issues.</i
+        >&quot; argument for making new programming languages is wrong.<br />
+        Though, it does seem plausible to me that, in the near future, the
+        programming languages will be modified to better suit the needs of AI.
+        When I was vibe-coding in AEC, one problem that repeated itself again
+        and again was that AI assumed that AEC supported the inequality
+        <span class="inline_code">!=</span> operator and was using it. That's
+        why, in the version v3.5.0, I added the support for that operator, to
+        make vibe-coding in AEC less annoying. I've opened
+        <a href="https://www.reddit.com/r/hreddit/s/Av9h3hRpPV"
+          >a Reddit thread about that</a
+        >.
       </div>
       <script type="text/javascript">
         function escapeHtml(text) {
@@ -3876,7 +3942,10 @@ UPDATE on 27/12/2025: I've made <a href="https://aecforwebassembly.sourceforge.i
         }
         function highlightedToken(token) {
           var escapedToken = escapeHtml(token);
-          if (escapedToken.substr(0, 2) == "//" || escapedToken.substr(0, 2) == "/*")
+          if (
+            escapedToken.substr(0, 2) == "//" ||
+            escapedToken.substr(0, 2) == "/*"
+          )
             return '<span class="Comment">' + escapedToken + "</span>";
           if (escapedToken.charAt(0) == '"' || escapedToken.charAt(0) == "'")
             return (
@@ -4110,19 +4179,25 @@ UPDATE on 27/12/2025: I've made <a href="https://aecforwebassembly.sourceforge.i
         <a
           href="#"
           style="color: red"
-          onclick="document.getElementById('glavni').setAttribute('class', 'main1')"
+          onclick="
+            document.getElementById('glavni').setAttribute('class', 'main1')
+          "
           >[1]</a
         >
         <a
           href="#"
           style="color: red"
-          onclick="document.getElementById('glavni').setAttribute('class', 'main2')"
+          onclick="
+            document.getElementById('glavni').setAttribute('class', 'main2')
+          "
           >[2]</a
         >
         <a
           href="#"
           style="color: red"
-          onclick="document.getElementById('glavni').setAttribute('class', 'main3')"
+          onclick="
+            document.getElementById('glavni').setAttribute('class', 'main3')
+          "
           >[3]</a
         >
       </div>
