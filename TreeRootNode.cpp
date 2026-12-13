@@ -856,7 +856,7 @@ In the meantime, you can try modifying your program to use ")"
                     memberName.children.at(0)
                         .children.at(0)
                         .interpretAsACompileTimeDecimalConstant();
-              else if (memberName.children.size())
+              else if (memberName.children.size()) {
                 std::cerr << "Line " << memberName.children[0].lineNumber
                           << ", Column " << memberName.children[0].columnNumber
                           << ", Compiler error: Unexpected AST node \""
@@ -864,6 +864,11 @@ In the meantime, you can try modifying your program to use ")"
                           << "\". The compilation will continue, but be warned "
                              "it might produce wrong code because of this."
                           << std::endl;
+                currentStructure.defaultValuesOfMembers[memberName.text] = 0;
+              }
+              else
+                currentStructure.defaultValuesOfMembers[memberName.text] = 0;
+              currentStructure.arraySize[memberName.text] = 1;
               currentStructure.sizeInBytes +=
                   isPointerType(typeName.text) ? 4
                   : basicDataTypeSizes.count(typeName.text)
