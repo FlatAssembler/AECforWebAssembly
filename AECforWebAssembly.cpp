@@ -7,29 +7,29 @@
  * isn't easily solvable with this design.
  */
 
-#ifndef NDEBUG // So that CMAKE does not complain about it being redefined...
-#define NDEBUG // If deleted, the tokenizer and parser will output verbose
-               // output.
+#ifndef NDEBUG  // So that CMAKE does not complain about it being redefined...
+#define NDEBUG  // If deleted, the tokenizer and parser will output verbose
+                // output.
 #endif
 
-#if defined(_WIN32) && !defined(WIN32) // https://stackoverflow.com/a/5080453
-#define WIN32 // Or else CLANG on Windows will read the input files
-              // character-by-character instead of using memory mapping.
+#if defined(_WIN32) && !defined(WIN32)  // https://stackoverflow.com/a/5080453
+#define WIN32  // Or else CLANG on Windows will read the input files
+               // character-by-character instead of using memory mapping.
 #endif
 
 bool areWeCurrentlyTesting = false;
 
 #include <string>
-std::string compilation_target; // WASI (WebAssembly System Interface) or
-                                // browser (default).
+std::string compilation_target;  // WASI (WebAssembly System Interface) or
+                                 // browser (default).
 bool the_cpp_runtime_library_supports_regexes = true;
 #include "TreeRootNode.cpp"
-#define OUTPUT_DEBUG_COMMENTS_IN_ASSEMBLY_COMMENTS
+// #define OUTPUT_DEBUG_COMMENTS_IN_ASSEMBLY_COMMENTS
+#include <chrono>
 #include "compiler.cpp"
 #include "parser.cpp"
 #include "tests.cpp"
 #include "tokenizer.cpp"
-#include <chrono>
 #ifdef _MSC_VER
 #include <ciso646>
 #endif
@@ -49,7 +49,9 @@ bool the_cpp_runtime_library_supports_regexes = true;
 #endif
 using namespace std;
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
+  std::ios_base::sync_with_stdio(false);
+  std::cin.tie(nullptr);
   using namespace std::regex_constants;
   using namespace std::chrono;
   try {
@@ -58,13 +60,13 @@ int main(int argc, char **argv) {
       if (argc >= 2 and
           (ends_with(argv[1], ".aec") or
            ends_with(argv[1],
-                     ".AEC"))) // Damn, CLANG on Linux is to C++ what Internet
-                               // Explorer 6 (or, maybe better say, Opera Mini,
-                               // because it appears to be fast by disobeying
-                               // the standards) is to JavaScript. I don't
-                               // understand how it manages to compile itself,
-                               // yet it miscompiles something every now and
-                               // then in a 5'500-lines-of-code program.
+                     ".AEC")))  // Damn, CLANG on Linux is to C++ what Internet
+                                // Explorer 6 (or, maybe better say, Opera Mini,
+                                // because it appears to be fast by disobeying
+                                // the standards) is to JavaScript. I don't
+                                // understand how it manages to compile itself,
+                                // yet it miscompiles something every now and
+                                // then in a 5'500-lines-of-code program.
 
 #if defined(__GNUC__) && (__GNUC__ == 4 && __GNUC_MINOR__ <= 8)
         // Please do not modify the code here to try to feature-detect whether
@@ -97,13 +99,13 @@ on "WebAssembly.Global" being available.)"
            << endl;
 #ifdef WIN32
       system("PAUSE");
-#endif // WIN32
+#endif  // WIN32
       return -1;
     }
 #if defined(__GNUC__) && (__GNUC__ == 4 && __GNUC_MINOR__ <= 8)
-  } catch (exception &error) {
+  } catch (exception& error) {
 #else
-  } catch (regex_error &error) {
+  } catch (regex_error& error) {
 #endif
     the_cpp_runtime_library_supports_regexes = false;
     cerr <<
@@ -159,7 +161,7 @@ attempting to use regexes: )"
     CloseHandle(hMap);
     CloseHandle(inputFile);
   }
-  char *charPtr = (char *)lpBasePtr;
+  char* charPtr = (char*)lpBasePtr;
   rawInput = string(charPtr, fileSize.LowPart);
   UnmapViewOfFile(lpBasePtr);
   CloseHandle(hMap);
@@ -186,7 +188,7 @@ attempting to use regexes: )"
     cerr << "The file \"" << argv[1] << "\" is empty!" << endl;
     return -1;
   }
-  void *addr =
+  void* addr =
       mmap(NULL, sb.st_size, PROT_READ, MAP_PRIVATE, file_descriptor, 0);
   if (addr == MAP_FAILED) {
     cerr << "Mapping the file \"" << argv[1]
@@ -194,15 +196,15 @@ attempting to use regexes: )"
     close(file_descriptor);
     return -1;
   }
-  rawInput = string((char *)addr, sb.st_size);
+  rawInput = string((char*)addr, sb.st_size);
   munmap(addr,
-         sb.st_size); // Kind of weird here that a Linux function takes more
-                      // arguments than a corresponding Windows function that is
-                      // UnmapViewOfFile, isn't it? Especially since the second
-                      // argument seems completely unnecessary (what else could
-                      // the second argument be rather than the size of the file
-                      // that has been mapped into RAM). I've asked a Quora
-                      // question about that: https://qr.ae/pCbILK
+         sb.st_size);  // Kind of weird here that a Linux function takes more
+                       // arguments than a corresponding Windows function that
+                       // is UnmapViewOfFile, isn't it? Especially since the
+                       // second argument seems completely unnecessary (what
+                       // else could the second argument be rather than the size
+                       // of the file that has been mapped into RAM). I've asked
+                       // a Quora question about that: https://qr.ae/pCbILK
   close(file_descriptor);
 #else
   ifstream input(argv[1]);
@@ -218,8 +220,8 @@ attempting to use regexes: )"
     if (input.eof())
       break;
     if (currentCharacter != '\r')
-      rawInput += currentCharacter; // Some text editors store new-lines as
-                                    // "\r\n" instead of '\n'.
+      rawInput += currentCharacter;  // Some text editors store new-lines as
+                                     // "\r\n" instead of '\n'.
   }
   input.close();
 #endif
@@ -244,7 +246,7 @@ https://www.forum.hr/showthread.php?t=1243509
 Parsing the program...)"
        << endl;
   if (tokenized.size() and
-      tokenized[0].text == "#") { // If we are setting the compilation target
+      tokenized[0].text == "#") {  // If we are setting the compilation target
     if (tokenized.size() >= 2 and tokenized[1].text != "target") {
       cerr << "Preprocessor error: Line " << tokenized[1].lineNumber
            << ", Column " << tokenized[1].columnNumber
@@ -289,11 +291,11 @@ Parsing the program...)"
   string assembly;
   try {
     assembly = AST.compile();
-  } catch (const exception &error) {
+  } catch (const exception& error) {
     cerr << "Internal compiler error: Uncaught exception in the compiler: "
          << typeid(error).name() << ": " << error.what() << std::endl;
     if (typeid(error).hash_code() ==
-        typeid(const CorruptCompilationContextException &).hash_code()) {
+        typeid(const CorruptCompilationContextException&).hash_code()) {
       cerr << "The JSON of the compilation context, at the time of throwing "
               "that exception, was:\n"
            << ((const CorruptCompilationContextException bitand)(error))
@@ -302,7 +304,7 @@ Parsing the program...)"
            << std::endl;
     }
     if (typeid(error).hash_code() !=
-        typeid(const NotImplementedException &).hash_code())
+        typeid(const NotImplementedException&).hash_code())
       cerr
           << R"(If you have time, please report this to me on GitHub as an issue:
 https://github.com/FlatAssembler/AECforWebAssembly/issues)"
@@ -329,22 +331,23 @@ https://github.com/FlatAssembler/AECforWebAssembly/issues)"
       ".wat";
   cout << "Saving the assembly into the file \"" << assemblyFileName << "\"..."
        << endl;
-  ofstream assemblyFile(assemblyFileName.c_str());
+  ofstream assemblyFile(assemblyFileName.c_str(), ios::binary | ios::trunc);
   if (!assemblyFile) {
-    cerr << "Can't open \"" << assemblyFileName << "\" for output!" << endl;
+    cerr << "Can't open \"" << assemblyFileName << "\" for output!\n";
     return -1;
   }
-  // CLANG 10 (but not GCC 9.3.0) appears to miscompile "regex_replace" on
-  // Oracle Linux 7.
   string temporaryString;
-  for (unsigned int i = 0; i < assembly.size(); i++)
+  temporaryString.reserve(assembly.size() + assembly.size() / 4 + 1);
+  for (size_t i = 0; i < assembly.size(); i++) {
     if (assembly[i] == '\t')
-      temporaryString += "  ";
+      temporaryString.append("  ", 2);
     else
-      temporaryString += assembly[i];
-  assembly = temporaryString;
-  assemblyFile << assembly << endl;
+      temporaryString.push_back(assembly[i]);
+  }
+  temporaryString.push_back('\n');
+  assemblyFile.write(temporaryString.data(),
+                     static_cast<streamsize>(temporaryString.size()));
   assemblyFile.close();
-  cout << "Assembly successfully saved, quitting now." << endl;
+  cout << "Assembly successfully saved, quitting now.\n";
   return 0;
 }

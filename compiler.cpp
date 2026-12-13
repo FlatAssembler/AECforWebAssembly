@@ -641,7 +641,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                       iteratorPointingToTheStructure->memberTypes.at(
                           memberName))) { // Nested local strucrues.
                 for (unsigned int k = 0;
-                     k < iteratorPointingToTheStructure->arraySize[memberName];
+                     k < iteratorPointingToTheStructure->arraySize.at(memberName);
                      k++) {
                   // Let's solve this using S-expressions...
                   CompilationContext fakeContext =
@@ -709,7 +709,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                 continue;
               }
               for (unsigned int k = 0;
-                   k < iteratorPointingToTheStructure->arraySize[memberName];
+                   k < iteratorPointingToTheStructure->arraySize.at(memberName);
                    k++) {
                 // And now we need to do that daunting task of constructing an
                 // S-expression in C++ again...
@@ -740,11 +740,11 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                                             instanceName.columnNumber);
                 TreeNode nodeRepresentingDefaultValue(
                     !isPointerType(
-                        iteratorPointingToTheStructure->memberTypes[memberName])
+                        iteratorPointingToTheStructure->memberTypes.at(memberName))
                         ? std::to_string(
                               iteratorPointingToTheStructure
                                   ->defaultValuesOfMembers
-                                      [memberName]) // The operator[] of
+                                      .at(memberName)) // The operator[] of
                                                     // std::map returns 0 if we
                                                     // try to read a
                                                     // non-initialized field.
