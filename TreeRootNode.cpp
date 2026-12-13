@@ -822,7 +822,7 @@ In the meantime, you can try modifying your program to use ")"
             currentStructure.memberOffsetInBytes[memberName.text] =
                 currentStructure.sizeInBytes;
             currentStructure.arraySize[memberName.text] = 1;
-            currentStructure.defaultValueOfMembers[memberName.text] = 0;
+            currentStructure.defaultValuesOfMembers[memberName.text] = 0;
             globalDeclarations +=
                 "\t;;Declaring a structure member named \"" +
                 currentStructure.name + "." + memberName.text +
