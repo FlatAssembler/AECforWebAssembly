@@ -751,7 +751,12 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                                                     // That's different from the
                                                     // "at(key)" method, which
                                                     // throws an exception in
-                                                    // that case.
+                                                    // that case. We need to
+						    // either be using
+						    // operator[] or modify
+						    // TreeRootNode.cpp with
+						    // respect to how it
+						    // deals with structures.
                         : "CharacterPointer(",
                     instanceName.lineNumber, instanceName.columnNumber);
                 TreeNode zeroNode("0", instanceName.lineNumber,
