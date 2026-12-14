@@ -822,7 +822,11 @@ In the meantime, you can try modifying your program to use ")"
             currentStructure.memberOffsetInBytes[memberName.text] =
                 currentStructure.sizeInBytes;
             currentStructure.arraySize[memberName.text] = 1;
-            currentStructure.defaultValuesOfMembers[memberName.text] = 0;
+            currentStructure.defaultValuesOfMembers[memberName.text] =
+                0; // So that we can use the faster and safer `at()` in the
+                   // `compiler.cpp` instead of having to use the slower
+                   // `operator[]` on the `map` when compiling structure
+                   // instantiations.
             globalDeclarations +=
                 "\t;;Declaring a structure member named \"" +
                 currentStructure.name + "." + memberName.text +
@@ -866,8 +870,7 @@ In the meantime, you can try modifying your program to use ")"
                              "it might produce wrong code because of this."
                           << std::endl;
                 currentStructure.defaultValuesOfMembers[memberName.text] = 0;
-              }
-              else
+              } else
                 currentStructure.defaultValuesOfMembers[memberName.text] = 0;
               currentStructure.arraySize[memberName.text] = 1;
               currentStructure.sizeInBytes +=
