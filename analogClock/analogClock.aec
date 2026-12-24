@@ -142,6 +142,21 @@ Decimal32 oneRadianInDegrees
 
 Function arctan(Decimal32 x) Which Returns Decimal32 Does {
   // Arcus tangens is equal to the integral of 1/(1+x^2), highschool math.
+  /*
+   * I am not gonna lie, the fact that the deriative of the arcus tangens is
+   * somehow equal to 1/(1+x^2) seems every bit as absurd to me now as it did
+   * back in high-school when I saw that formula for the first time, even
+   * though now I am a computer engineering graduate student and have taken
+   * Calculus 1-3 as well as many other math classes. Why isn't the derivative
+   * of the arcus tangent simply equal to cos^2(tan(x))? I've asked a
+   * StackExchange question about that to finally be able to understand that:
+   * https://math.stackexchange.com/q/5159096/791819
+   * The fact that the derivative of the tangent is 1/cos^2(x) follows quite
+   * directly from the definition of the tangent, the formula for the
+   * derivative of a fraction, and the Pythagorean Theorem, but the derivation
+   * of the formula for the derivative of the the arcus tangent is a hell lot
+   * harder to understand.
+   */
   Decimal32 sum : = 0, epsilon : = x / PRECISION, i : = 0;
   While(i < x) Loop {
     sum += epsilon / (1 + i * i);
