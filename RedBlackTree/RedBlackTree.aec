@@ -43,10 +43,8 @@ Function reverseString(PointerToCharacter string) Which Returns Nothing Does
   PointerToCharacter pointerToLastCharacter := string + strlen(string) - 1;
   While pointerToLastCharacter - string > 0 Loop
     Character tmp := ValueAt(string);
-    ValueAt(string) := ValueAt(pointerToLastCharacter);
-    ValueAt(pointerToLastCharacter) := tmp;
-    string += 1;
-    pointerToLastCharacter -= 1;
+    ValueAt(string += 1) := ValueAt(pointerToLastCharacter);
+    ValueAt(pointerToLastCharacter -= 1) := tmp;
   EndWhile
 EndFunction
 
