@@ -24,3 +24,14 @@ Function gcd(Integer32 a, Integer32 b) Which Returns Integer32 Does
 	EndWhile
 	Return a;
 EndFunction
+
+Function leftHandSideConditionalTest2() Which Returns Integer32 Does
+  // Should return 10.
+  Integer32 i := 0;
+  Integer32 a, b, c, d, e;
+  While i < 5 Loop
+    i == 0 ? a : i == 1 ? b : i == 2 ? c : i == 3 ? d : e := 1; // 🌰 
+    i += 1;
+  EndWhile
+  Return a + b + c + d + e + i;
+EndFunction
