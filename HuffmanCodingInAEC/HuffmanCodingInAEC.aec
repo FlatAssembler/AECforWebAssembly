@@ -136,8 +136,7 @@ EndFunction
 Function strcpy(PointerToCharacter dest,
                 PointerToCharacter src) Which Returns Nothing Does
   While ValueAt(src) Loop
-    ValueAt(dest) := ValueAt(src);
-    dest += 1;
+    ValueAt(dest += 1) := ValueAt(src);
     src += 1;
   EndWhile
   ValueAt(dest) := 0;
