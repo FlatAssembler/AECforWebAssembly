@@ -641,7 +641,8 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                       iteratorPointingToTheStructure->memberTypes.at(
                           memberName))) { // Nested local strucrues.
                 for (unsigned int k = 0;
-                     k < iteratorPointingToTheStructure->arraySize.at(memberName);
+                     k <
+                     iteratorPointingToTheStructure->arraySize.at(memberName);
                      k++) {
                   // Let's solve this using S-expressions...
                   CompilationContext fakeContext =
@@ -690,11 +691,11 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                   memberNameNode.children.push_back(arrayIndexNode);
                   TreeNode dotOperator(".", instanceName.lineNumber,
                                        instanceName.columnNumber);
-                  dotOperator.children = <%instanceNameNode, memberNameNode%>;
+                  dotOperator.children = <% instanceNameNode, memberNameNode %>;
                   TreeNode assignmentOperator(":=", instanceName.lineNumber,
                                               instanceName.columnNumber);
-                  assignmentOperator.children = <%dotOperator,
-                                                  innerStructureNameNode%>;
+                  assignmentOperator.children =
+                      <% dotOperator, innerStructureNameNode %>;
                   TreeNode fakeInnerFunctionNode(
                       "Does", instanceName.lineNumber,
                       instanceName
@@ -702,8 +703,8 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                                           // hard-to-fix issue in the semantic
                                           // analyzer which causes internal
                                           // compiler errors.
-                  fakeInnerFunctionNode.children = <%instantiateStructureNode,
-                                                     assignmentOperator%>;
+                  fakeInnerFunctionNode.children =
+                      <% instantiateStructureNode, assignmentOperator %>;
                   assembly += fakeInnerFunctionNode.compile(fakeContext) + "\n";
                 }
                 continue;
@@ -728,42 +729,43 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                                                   instanceName.lineNumber,
                                                   instanceName.columnNumber);
                 nodeWithMemberName.children.push_back(nodeWithMemberArrayIndex);
-                dotOperator.children = <%
-                    nodeWithInstanceName,
-                    nodeWithMemberName%>; // Is this valid in standard C++? I
-                                          // am not sure. GCC (at least as
-                                          // early as 4.8.5) accepts that, and
-                                          // so does CLANG 10, and so does
-                                          // the C++ compiler that comes with
-                                          // Visual Studio 2019.
+                dotOperator.children =
+                    <% nodeWithInstanceName,
+                     nodeWithMemberName %>; // Is this valid in standard C++? I
+                                            // am not sure. GCC (at least as
+                                            // early as 4.8.5) accepts that, and
+                                            // so does CLANG 10, and so does
+                                            // the C++ compiler that comes with
+                                            // Visual Studio 2019.
                 TreeNode assignmentOperator(":=", instanceName.lineNumber,
                                             instanceName.columnNumber);
                 TreeNode nodeRepresentingDefaultValue(
                     !isPointerType(
-                        iteratorPointingToTheStructure->memberTypes.at(memberName))
+                        iteratorPointingToTheStructure->memberTypes.at(
+                            memberName))
                         ? std::to_string(
                               iteratorPointingToTheStructure
-                                  ->defaultValuesOfMembers
-                                      .at(memberName)) // The operator[] of
-                                                    // std::map returns 0 if we
-                                                    // try to read a
-                                                    // non-initialized field.
-                                                    // That's different from the
-                                                    // "at(key)" method, which
-                                                    // throws an exception in
-                                                    // that case. We need to
-						    // either be using
-						    // operator[] or modify
-						    // TreeRootNode.cpp with
-						    // respect to how it
-						    // deals with structures.
+                                  ->defaultValuesOfMembers.at(
+                                      memberName)) // The operator[] of
+                                                   // std::map returns 0 if we
+                                                   // try to read a
+                                                   // non-initialized field.
+                                                   // That's different from the
+                                                   // "at(key)" method, which
+                                                   // throws an exception in
+                                                   // that case. We need to
+                                                   // either be using
+                                                   // operator[] or modify
+                                                   // TreeRootNode.cpp with
+                                                   // respect to how it
+                                                   // deals with structures.
                         : "CharacterPointer(",
                     instanceName.lineNumber, instanceName.columnNumber);
                 TreeNode zeroNode("0", instanceName.lineNumber,
                                   instanceName.columnNumber);
                 nodeRepresentingDefaultValue.children.push_back(zeroNode);
-                assignmentOperator.children = <%dotOperator,
-                                                nodeRepresentingDefaultValue%>;
+                assignmentOperator.children =
+                    <% dotOperator, nodeRepresentingDefaultValue %>;
                 // So, finally, now we can compile that S-expression.
                 assembly += assignmentOperator.compile(context) + "\n";
               }
@@ -778,8 +780,8 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                 instanceName.children[0].columnNumber);
             TreeNode leftHandSide(instanceName.text, instanceName.lineNumber,
                                   instanceName.columnNumber);
-            assignmentOperator.children = <%
-                leftHandSide, instanceName.children[0].children[0]%>;
+            assignmentOperator.children =
+                <% leftHandSide, instanceName.children[0].children[0] %>;
             TreeNode nodeWithFakeDoesToken(
                 "Does", instanceName.lineNumber,
                 instanceName.columnNumber); // Let's, for now, avoid the
@@ -848,21 +850,23 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
             nodeWithMemberName.children.push_back(nodeWithMemberArrayIndex);
             TreeNode leftDotOperator(".", childNode.lineNumber,
                                      childNode.columnNumber);
-            leftDotOperator.children = <%temporaryStructureNode,
-                                         nodeWithMemberName%>;
+            leftDotOperator.children =
+                <% temporaryStructureNode, nodeWithMemberName %>;
             TreeNode rightDotOperator(".", childNode.lineNumber,
                                       childNode.columnNumber);
-            rightDotOperator.children = <%childNode.children[1],
-                                          nodeWithMemberName%>;
+            rightDotOperator.children =
+                <% childNode.children[1], nodeWithMemberName %>;
             TreeNode assignmentOperator(":=", childNode.lineNumber,
                                         childNode.columnNumber);
-            assignmentOperator.children = <%leftDotOperator, rightDotOperator%>;
+            assignmentOperator.children =
+                <% leftDotOperator, rightDotOperator %>;
             assignmentsToTemporary.push_back(assignmentOperator);
-            leftDotOperator.children = <%childNode.children[0],
-                                         nodeWithMemberName%>;
-            rightDotOperator.children = <%temporaryStructureNode,
-                                          nodeWithMemberName%>;
-            assignmentOperator.children = <%leftDotOperator, rightDotOperator%>;
+            leftDotOperator.children =
+                <% childNode.children[0], nodeWithMemberName %>;
+            rightDotOperator.children =
+                <% temporaryStructureNode, nodeWithMemberName %>;
+            assignmentOperator.children =
+                <% leftDotOperator, rightDotOperator %>;
             assignmentsFromTemporary.push_back(assignmentOperator);
           }
         fakeInnerFunctionNode.children.insert(
@@ -1017,7 +1021,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
       throw InvalidTypenameException();
     }
   } else if (text == ":=" and
-             children[0].text ==
+             children.at(0) ==
                  "?:") { // Left-hand-side conditional operators will be
                          // converted to if-else statements on the AST level...
     TreeNode firstAssignmentNode(":=", lineNumber, columnNumber);
@@ -1033,6 +1037,37 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
     TreeNode ifNode("If", lineNumber, columnNumber);
     ifNode.children = {children[0].children[0], thenNode, elseNode};
     assembly += ifNode.compile(context);
+  } else if (text == ":=" and
+             (children.at(0) == "+=" or children.at(0) == "-=" or
+              children.at(0) == "*=" or children.at(0) == "/=")) {
+    TreeNode doesNode("Does", lineNumber, columnNumber);
+    TreeNode assignmentNode(":=", lineNumber, columnNumber);
+    assignmentNode.children.push_back(children[0].children.at(0));
+    assignmentNode.children.push_back(children.at(1));
+    TreeNode plusAssignmentNode(children.at(0).text, lineNumber, columnNumber);
+    plusAssignmentNode.children.push_back(children[0].children.at(0));
+    plusAssignmentNode.children.push_back(children[0].children.at(1));
+    doesNode.children = {assignmentNode, plusAssignmentNode};
+    assembly += doesNode.compile(context);
+  } else if (text == ":=" and children.at(0) == "ValueAt(" and
+             (children.at(0).children.at(0) == "+=" or
+              children.at(0).children.at(0) == "-=" or
+              children.at(0).children.at(0) == "*=" or
+              children.at(0).children.at(0) == "/=")) {
+    TreeNode doesNode("Does", lineNumber, columnNumber);
+    TreeNode assignmentNode(":=", lineNumber, columnNumber);
+    TreeNode valueAtNode("ValueAt(", lineNumber, columnNumber);
+    valueAtNode.children.push_back(children[0].children.at(0).children.at(0));
+    assignmentNode.children.push_back(valueAtNode);
+    assignmentNode.children.push_back(children.at(1));
+    TreeNode plusAssignmentNode(children.at(0).children.at(0).text, lineNumber,
+                                columnNumber);
+    plusAssignmentNode.children.push_back(
+        children[0].children.at(0).children.at(0));
+    plusAssignmentNode.children.push_back(
+        children[0].children.at(0).children.at(1));
+    doesNode.children = {assignmentNode, plusAssignmentNode};
+    assembly += doesNode.compile(context);
   } else if (text == ":=") {
     TreeNode rightSide;
     if (children.at(1).text ==
@@ -1602,7 +1637,7 @@ AssemblyCode TreeNode::compile(CompilationContext context) const {
                   children.at(1).getType(context) + "\" are not equal.";
     else {
       TreeNode equalsNode("=", lineNumber, columnNumber);
-      equalsNode.children = <%children.at(0), children.at(1)%>;
+      equalsNode.children = <% children.at(0), children.at(1) %>;
       assembly += equalsNode.compile(context);
     }
   } else if (text == "!==") {
@@ -2067,7 +2102,7 @@ TreeNode::compileAPointer(const CompilationContext &context) const {
     TreeNode dotOperator(".", lineNumber, columnNumber);
     TreeNode valueAtOperator("ValueAt(", lineNumber, columnNumber);
     valueAtOperator.children.push_back(children.at(0));
-    dotOperator.children = <%valueAtOperator, children.at(1)%>;
+    dotOperator.children = <% valueAtOperator, children.at(1) %>;
     return dotOperator.compileAPointer(context);
   }
   std::cerr << "Line " << lineNumber << ", Column " << columnNumber

@@ -437,6 +437,7 @@ public:
   getType(const CompilationContext &context) const; // Integer32...
   virtual ~TreeNode() =
       default; // https://discord.com/channels/172018499005317120/172018499005317120/809830734256406569
+  bool operator==(std::string x) const { return x == text; }
 };
 
 std::string convertInlineAssemblyToAssembly(TreeNode inlineAssemblyNode) {

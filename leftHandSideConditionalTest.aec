@@ -35,3 +35,15 @@ Function leftHandSideConditionalTest2() Which Returns Integer32 Does
   EndWhile
   Return a + b + c + d + e + i;
 EndFunction
+
+Function leftHandSideAdditionAssignmentOperator() Which Returns Integer32 Does
+	// Should return 5.
+	Integer32 array[2];
+	PointerToInteger32 pointer := AddressOf(array[0]);
+	Integer32 i := 0;
+	While i < 2 Loop
+		ValueAt(pointer += 1) := 2 + i;
+		i += 1;
+	EndWhile
+	Return array[0] + array[1];
+EndFunction
