@@ -722,6 +722,11 @@
             <a href="#Operators">Operators</a>
             <ol>
               <li><a href="#chained_comparisons">Chained comparisons</a></li>
+              <li>
+                <a href="#left_hand_side_complex_assignment"
+                  >Left-hand-side complex assignment</a
+                >
+              </li>
             </ol>
           </li>
           <li>
@@ -2352,6 +2357,27 @@ EndFunction
         <a href="https://langdev.stackexchange.com/q/4257/330"
           >a question about it on StackExchange</a
         >.<br />
+        <b id="left_hand_side_complex_assignment">UPDATE</b> on 28/12/2026: In
+        the AEC-to-WebAssembly compiler v3.7.1 I've added the support for
+        incrementing or decrementing the pointer on the left-hand side of the
+        assignment. Now the function for reversing the string can be written
+        like this:
+        <pre>
+Function reverseString(PointerToCharacter string) Which Returns Nothing Does
+  PointerToCharacter pointerToLastCharacter := string + strlen(string) - 1;
+  While pointerToLastCharacter - string &gt; 0 Loop
+    Character tmp := ValueAt(string);
+    ValueAt(string += 1) := ValueAt(pointerToLastCharacter);
+    ValueAt(pointerToLastCharacter -= 1) := tmp;
+  EndWhile
+EndFunction
+	</pre>
+        I got that idea by
+        <a href="https://www.reddit.com/r/CroIT/s/PQGt47HqSh"
+          >learning on Reddit that C/C++ supports the same thing and that it is
+          commonly used in low-level development</a
+        >.
+        <br />
         <br /><b id="Branching">Branching</b><br />
         Branching is supported only via <span class="inline_code">If</span>,
         <span class="inline_code">If</span>-<span class="inline_code">Else</span
